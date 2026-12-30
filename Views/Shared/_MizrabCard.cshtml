@@ -1,0 +1,42 @@
+@model MizrabCardViewModel
+@{ var t = Model.Text; }
+<div class="tar" aria-hidden="true"><svg viewBox="0 0 620 1200">
+<path d="M330 800C480 800 590 900 590 1020S470 1220 330 1220 70 1140 70 1020 180 800 330 800Z" fill="#00000030" transform="translate(26 22)"/>
+<rect x="296" y="-40" width="68" height="640" fill="#3b1512"/><rect x="296" y="-40" width="14" height="640" fill="#5e2a20"/>
+<g stroke="#e9c9a0" stroke-width="3"><path d="M296 60h68M296 118h68M296 172h68M296 222h68M296 270h68M296 314h68M296 356h68M296 396h68M296 434h68M296 470h68M296 504h68"/></g>
+<path d="M330 560C430 560 500 610 500 690C500 750 440 770 430 800C560 830 600 920 600 1000C600 1130 480 1210 330 1210S60 1130 60 1000C60 920 100 830 230 800C220 770 160 750 160 690C160 610 230 560 330 560Z" fill="#c8622d"/>
+<path d="M330 560C430 560 500 610 500 690C500 750 440 770 430 800C560 830 600 920 600 1000C600 1130 480 1210 330 1210C450 1180 540 1110 540 1000C540 910 480 850 380 815C390 770 450 740 450 690C450 620 400 575 330 560Z" fill="#93401c"/>
+<path d="M330 560C230 560 160 610 160 690C160 750 220 770 230 800C100 830 60 920 60 1000" fill="none" stroke="#f0a065" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="326" cy="684" rx="112" ry="82" fill="#f3d9b8"/><path d="M326 602a112 82 0 0 1 0 164a150 100 0 0 0 0-164Z" fill="#dcb58b"/>
+<ellipse cx="326" cy="1000" rx="204" ry="158" fill="#f3d9b8"/><path d="M326 842a204 158 0 0 1 0 316a270 190 0 0 0 0-316Z" fill="#dcb58b"/>
+<path d="M262 1056h136l-10 20H272Z" fill="#3b1512"/>
+<g stroke="#fff3df" stroke-width="2.5"><path d="M308 -40L286 1190M317 -40L302 1190M326 -40L318 1190M335 -40L338 1190M344 -40L354 1190M353 -40L370 1190"/></g>
+</svg></div>
+
+<main>
+<section class="card" id="card" data-l="none" data-mode="@Model.Mode">
+ <header class="fade">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#8e1f3a"/><path d="M24 39C15 31 11 23 13 15C15 9 33 9 35 15C37 23 33 31 24 39Z" fill="#fff6f0"/><path d="M24 39C33 31 37 23 35 15C34 12 30 11 26 10.600C31 18 29 30 24 39Z" fill="#f0a065"/></svg>
+  <div><h1 id="ttl">@t.Ttl</h1><p id="sub">@t.Sub</p></div>
+  <button class="ico" id="snd" type="button" aria-pressed="true" aria-label="Səs"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path id="wav" d="M16.500 9a4.500 4.500 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path id="mut" d="M17 9.500l5 5M22 9.500l-5 5" style="display:none"/></svg></button>
+ </header>
+ <form id="form" method="post" action="@t.Url" asp-antiforgery="true" novalidate>
+  @if (!string.IsNullOrEmpty(Model.ReturnUrl))
+  {
+   <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl">
+  }
+  <div class="fade"><label for="em">E-poçt</label>
+  <input id="em" name="Email" type="email" autocomplete="email" maxlength="254" value="@Model.Email" aria-describedby="emn"><p class="note bad" id="emn" role="status">@Model.EmailError</p>
+  <label for="pw">Şifrə</label></div>
+  <div id="wrap"><input id="pw" name="Password" type="password" autocomplete="@(Model.Mode == "up" ? "new-password" : "current-password")" spellcheck="false" autocapitalize="off" maxlength="64" aria-describedby="hint">
+  <button class="ico fade" id="eye" type="button" aria-pressed="false" aria-label="Şifrəni göstər"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/><path id="slash" d="M4 20L20 4"/></svg></button></div>
+  <p class="note fade bad" id="hint" role="status">@Model.PasswordError</p>
+  <button id="send">@t.Send</button>
+ </form>
+ <p class="swap fade"><span id="ask">@t.Ask</span><a class="link" id="swap" href="@Model.Other.Url">@t.Swap</a></p>
+ <svg id="stage" aria-hidden="true"><path id="fill"/><path id="sides"/><path id="sel"/><path id="str"/><g id="chars"></g><line id="car"/><g id="fly"></g><path id="tick" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" visibility="hidden"/></svg>
+ <div id="app" hidden><svg viewBox="0 0 420 520" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 330C90 250 330 250 440 330V-20H-20Z" fill="#0a635d"/><ellipse cx="300" cy="120" rx="190" ry="150" fill="#f3d9b8"/><path d="M300 -30a190 150 0 0 1 0 300a250 170 0 0 0 0-300Z" fill="#dcb58b"/><path d="M190 176l220-90 6 16-220 90Z" fill="#3b1512"/><g stroke="#2b0d17" stroke-width="2"><path d="M-20 -14L440 250M-20 6L430 270M-20 26L420 290M-20 46L410 310"/></g></svg>
+  <div><h2 id="hey" tabindex="-1"></h2><p>İlk dərsin hazırdır: Rast muğamına giriş, 20 dəqiqə.</p><button id="go" type="button">Davam et</button></div></div>
+</section>
+</main>
+<script type="application/json" id="texts">@Json.Serialize(Model.Texts)</script>

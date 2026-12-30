@@ -1,0 +1,7 @@
+/* Müvəqqəti sadə görünüş: əsas dizayn mizrab-login.html faylından gələcək. */
+body { font-family: system-ui, sans-serif; margin: 0; }
+main { max-width: 22rem; margin: 3rem auto; padding: 0 1rem; }
+form { display: grid; gap: .5rem; }
+input:not([type=checkbox]), button { font: inherit; padding: .5rem; }
+.auth-message:empty { display: none; }
+.auth-message, .field-errors, .field-validation-error { color: #b00020; }

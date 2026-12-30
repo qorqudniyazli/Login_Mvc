@@ -1,0 +1,18 @@
+@model RegisterViewModel
+@{
+    Layout = "_MizrabLayout";
+    // Yalnız JavaScript söndürüləndə lazımdır: səhvlər adi POST-dan sonra burada göstərilir.
+    var auth = ViewData["Auth"] as AuthResponse;
+    string? Error(string field) => auth?.Errors?.TryGetValue(field, out var texts) == true ? texts.FirstOrDefault() : null;
+    var card = new MizrabCardViewModel
+    {
+        Mode = "up",
+        LoginUrl = Url.Action("Login", "Account")!,
+        RegisterUrl = Url.Action("Register", "Account")!,
+        Email = Model?.Email,
+        EmailError = Error("Email"),
+        PasswordError = Error("Password") ?? (auth?.Errors is null ? auth?.Message : null),
+    };
+    ViewData["Title"] = card.Text.Title;
+}
+<partial name="_MizrabCard" model="card" />

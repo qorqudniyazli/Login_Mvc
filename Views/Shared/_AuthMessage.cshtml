@@ -1,0 +1,4 @@
+@{
+    var auth = ViewData["Auth"] as AuthResponse;
+}
+<p class="auth-message" role="alert">@auth?.Message</p>
