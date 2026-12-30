@@ -2,6 +2,14 @@
 
 ASP.NET Core MVC (.NET 10) ilə qeydiyyat və giriş. Baza: PostgreSQL (EF Core + Npgsql).
 
+![Qeydiyyat səhifəsi](docs/images/qeydiyyat.png)
+
+Zəif və ya səhv şifrə simdən atılır, düzgün şifrədə sim halqaya çevrilib səhifəni açır.
+
+| Səhv şifrə atılır | Düzgün şifrədə sim halqaya çevrilir |
+| :---: | :---: |
+| ![Səhv şifrə](docs/images/sehv-sifre.png) | ![Düzgün şifrə](docs/images/duzgun-sifre.png) |
+
 ## Lokalda işə salmaq
 
 .NET 10 SDK və PostgreSQL lazımdır. Əmrləri `Login_Mvc.csproj` olan qovluqda yaz.
